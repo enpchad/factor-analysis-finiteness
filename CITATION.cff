@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+type: software
+title: "Exact arithmetic checks for Sharp local tests for real factor analysis and off-diagonal Gram representations"
+version: "0.1"
+message: >-
+  Cite this record for the verification software. For the unsigned
+  mathematical preprint, use the title and version in README.md.
+authors:
+  - name: "enpchad/factor-analysis-local-tests"
+contact:
+  - alias: "enpchad"
+repository-code: "https://github.com/enpchad/factor-analysis-local-tests"
+abstract: >-
+  Python code for checking four rational examples in real factor analysis.
+  The script verifies positive definiteness of the input matrices and
+  checks 57 proposed Gram matrices after deleting one variable at a time.
+  OpenAI Codex generated the code in a project coordinated by enpchad.
+keywords:
+  - factor analysis
+  - covariance matrices
+  - Gram matrices
+  - exact arithmetic
+  - Python

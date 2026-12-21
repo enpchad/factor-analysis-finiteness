@@ -1,0 +1,475 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor}
+\usepackage[unicode,pdfencoding=auto,bookmarksdepth=2]{hyperref}
+\geometry{left=24mm,right=24mm,top=25mm,bottom=26mm,headheight=15pt,headsep=6mm}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{accent}{HTML}{006458}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+  pdftitle={Sharp local tests for real factor analysis and off-diagonal Gram representations},pdfsubject={AI-generated mathematical preprint, version 0.1. Awaiting independent review.}}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,d}
+\newcommand{\ph}{\varphi}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\moy}[1]{\left\langle #1\right\rangle}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\pa}[1]{\paragraph{#1.}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{2.8em}
+\setcounter{tocdepth}{1}
+\clubpenalty=5500
+\widowpenalty=5500
+\displaywidowpenalty=4000
+\pagestyle{myheadings}
+\markright{\normalfont\small\sffamily\color{ink}Local tests for real factor analysis\hfill}
+\raggedbottom
+\newcommand{\paperfirst}{%
+ \thispagestyle{plain}%
+ \noindent{\footnotesize\sffamily\bfseries\color{accent}MATHEMATICAL STATISTICS AND LINEAR ALGEBRA\hfill
+ PREPRINT\enspace/\enspace v0.1}\par
+ \vspace{-2pt}\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+ \begin{center}
+ {\LARGE\bfseries\color{ink}Sharp local tests for real factor analysis\\[2pt] and off-diagonal Gram representations\par}
+ \end{center}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+
+\begin{document}
+\paperfirst
+\noindent\begingroup\setlength{\fboxsep}{7pt}%
+\colorbox{accent!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\small\sffamily\color{ink}\textbf{AI-generated preprint.}
+The project was coordinated by \texttt{enpchad}. OpenAI Codex generated the mathematical arguments, manuscript and verification code. The results await independent review.}}\endgroup\par
+\begin{abstract}
+How many variables must one examine at a time to decide whether a covariance matrix admits a decomposition with $k$ real factors and strictly positive specific variances? The smallest order of principal submatrices that suffices is $N_k=\max\{2k+2,\lfloor(k+3)^2/4\rfloor\}$. Starting at $k=3$, the size $2k+2$ discussed by Drton and Xiao no longer suffices for this real model. The sharp examples are positive definite correlation matrices. The same threshold holds for off-diagonal inner products in the closed ball or without norm bounds. The proof extracts a single subset from the data such that every realization on it extends. For data bounded by one in absolute value and the closed unit ball, the global uniform error is at most a constant depending on $k$ times the square root of the worst local error. We use this estimate to bound the frequency of obstructions under weighted sampling.
+\end{abstract}
+
+\section*{Introduction}
+\pdfbookmark[1]{Introduction}{intro}
+For an integer $k\ge0$ and $n$ variables, consider the two sets of covariance matrices
+\begin{equation}\label{models}
+ \cF^{>}_{n,k}=\{\Lambda\Lambda^\top+\diag(d):\Lambda\in\R^{n\times k},\ d_i>0\},
+ \qquad
+ \cF^{\ge}_{n,k}=\{\Lambda\Lambda^\top+\diag(d):\Lambda\in\R^{n\times k},\ d_i\ge0\}.
+\end{equation}
+The columns of $\Lambda$ correspond to common factors and $d$ records the specific variances. The rank of $\Lambda$ may be less than $k$. Membership is preserved on restricting to any subset of variables. The converse is subtle because two local decompositions may assign different specific variances to the same variables.
+
+\begin{theorem}[Sharp test size]\label{main}
+Set
+\begin{equation}\label{Nk}
+ N_k=\max\left\{2k+2,\left\lfloor\frac{(k+3)^2}{4}\right\rfloor\right\}
+     =2k+2+\left\lfloor\frac{(k-1)^2}{4}\right\rfloor .
+\end{equation}
+Let $n\ge N_k$ and let $\Sigma$ be a real symmetric matrix of order $n$. For either convention $\star\in\{>,\ge\}$,
+\[
+ \Sigma\in\cF^{\star}_{n,k}
+ \quad\Longleftrightarrow\quad
+ \Sigma_{J,J}\in\cF^{\star}_{N_k,k}
+ \quad\text{for every } J\subseteq\{1,\ldots,n\},\quad |J|=N_k.
+\]
+The threshold is minimal even among positive definite correlation matrices. At order $N_k$ there is such a matrix outside $\cF^{\ge}_{N_k,k}$ for which deleting any one variable yields a matrix in $\cF^{>}_{N_k-1,k}$.
+\end{theorem}
+
+\pa{The finiteness question}
+Drton, Sturmfels and Sullivant \cite[Propositions~1 and 30 of the preprint]{DSS} give the criterion on $2k+2$ variables for the strict model when all minors of order $k$ are nonzero. Their Question~29 separately concerns ideals and their radicals. Drton and Xiao \cite[Theorem~1]{DX} show that for $\cF^{>}_{n,k}$ on positive definite matrices the thresholds are $2,4,6$ when $k=0,1,2$. Their Section~4 suggests $2k+2$ in general, just after discussing a closure of the model. We address precisely the extension of their Theorem~1 to the real model. Formula \eqref{Nk} then gives $9,12,16,20$ for $k=3,4,5,6$. Under this interpretation the proposed size is insufficient for every $k\ge3$. The criterion concerns the population covariance. Statistical calibration from a sample covariance is a separate question.
+
+\pa{Related problems}
+Draisma \cite[Theorem~1.2 of the preprint]{Dra} proves set-theoretic finiteness for Zariski closures, recovered in a broader setting by Draisma, Eggermont, Farooq and Meier \cite[Example~1.2.1 of the preprint]{DEFM}. Brouwer and Draisma \cite[Theorem~1.7 of the preprint]{BD} give ideal generators for two factors. Polynomial equations alone do not encode the positivity conditions used here. We derive no threshold for Zariski closures or ideals. For the real problem, Tunçel, Vavasis and Xu \cite[Theorems~2.5 and 2.6 of the preprint]{TVX} give polynomial-time algorithms when the optimal rank is bounded, with unrestricted or nonnegative residual diagonal. We seek the optimal size of a principal restriction deciding feasibility.
+
+\pa{Proof strategy}
+An invertible block of order $m$ with disjoint row and column sets gives two reference families. With a suitable choice of block, an oblique projection forces all but at most $k-m$ of the remaining norms. Successive bases avoid these exceptions. This leads to a bound of $m(k-m+3)$ retained indices, attained by an example with repeated classes. In the presence of errors, replacing bases by maximum-volume families preserves the test size.
+\section{Off-diagonal data and individual constraints}\label{off}
+Let $I$ be a finite set. The data are real numbers $G_{ij}=G_{ji}$ for $i\ne j$ in $I$. For each index $i$, fix a set $S_i\subseteq[0,\infty)$ containing $0$. A realization on $J\subseteq I$ consists of vectors
+\begin{equation}\label{real}
+ v_i\in\R^k,\qquad \|v_i\|^2\in S_i\quad(i\in J),\qquad
+ v_i^\top v_j=G_{ij}\quad(i,j\in J,\ i\ne j).
+\end{equation}
+The choices $[0,R_i^2]$, $[0,R_i^2)$ and $[0,\infty)$ impose a weak bound $R_i\ge0$, a strict bound $R_i>0$ or no bound, respectively. They may be mixed.
+
+\begin{theorem}[A determining restriction]\label{extension}
+From the data and constraints one can select $W\subseteq I$ of size at most $N_k$ such that every realization on $W$ extends to $I$ without changing the chosen vectors. For fixed $k$, selecting $W$ takes $O_k(1+|I|^2)$ real arithmetic operations, comparisons and membership tests in the $S_i$. The universal threshold is sharp for each of the three uniform choices $[0,1)$, $[0,1]$ and $[0,\infty)$.
+\end{theorem}
+
+The choice of $W$ precedes any attempt to solve a realization problem. If $W$ is infeasible, it certifies failure. The operation count covers selection alone, using exact operations. It does not bound bit complexity or the cost of solving the remaining problem.
+
+\pa{From inner products to covariances}
+For \eqref{models}, a nonpositive entry $\Sigma_{ii}$ in the strict case, or a negative one in the weak case, rules out membership on a singleton. Otherwise take $G_{ij}=\Sigma_{ij}$ and $S_i=[0,\Sigma_{ii})$ or $S_i=[0,\Sigma_{ii}]$. The rows of $\Lambda$ are the $v_i^\top$ and $d_i=\Sigma_{ii}-\|v_i\|^2$. A zero diagonal entry in the weak case forces $v_i=0$. If all diagonal entries are positive, dividing each $v_i$ by $\sqrt{\Sigma_{ii}}$ reduces the problem to unit balls with data $\Sigma_{ij}/\sqrt{\Sigma_{ii}\Sigma_{jj}}$. Normalization commutes with restriction. For $n\ge N_k$, any subset of size at most $N_k$ can be enlarged to that size, which will yield Theorem~\ref{main}.
+
+\pa{The real boundary}
+The Euclidean closure of $\cF^{>}_{n,k}$ is $\cF^{\ge}_{n,k}$. Adding $\epsilon\Id$ and passing to the limit gives one inclusion. For the other, the diagonals along a convergent sequence bound the squared row norms and the specific variances, yielding a convergent subsequence of parameters. The models differ even inside the positive definite cone. For $k=1$, take the three-variable correlation matrix with entries
+\[
+ G_{12}=G_{13}=1/2,\qquad G_{23}=1/4.
+\]
+Loadings $(1,1/2,1/2)$ and specific variances $(0,3/4,3/4)$ give a positive definite matrix, as seen by writing its quadratic form as a sum of three squares. Every realization has $v_1^2=G_{12}G_{13}/G_{23}=1$. Thus an infimum error of zero in the open ball does not imply strict feasibility.
+
+\section{Selection and extension}\label{extraction}
+\pa{A block on disjoint index sets}
+If all data vanish, take $W=\varnothing$ and all vectors zero. Otherwise start with a nonzero entry and grow an invertible block $H=G_{B,A}$ with $A\cap B=\varnothing$ and $|A|=|B|=m$. If $m=k+1$, take $W=A\cup B$. No product of two matrices with inner dimension $k$ can equal $H$, so this choice certifies infeasibility. This also covers $k=0$.
+
+While $1\le m\le k$, set $O=I\setminus(A\cup B)$ and
+\begin{equation}\label{coords}
+ a_i=G_{A,i},\quad b_i=G_{B,i},\quad g_i=(a_i,b_i),\quad
+ L_{ij}=a_i^\top H^{-1}b_j \qquad(i,j\in O).
+\end{equation}
+If $G_{ij}\ne L_{ij}$ for some ordered pair of distinct indices in $O$, append $i$ to $B$ and $j$ to $A$. In this order the new determinant is $\det(H)(G_{ij}-L_{ij})$. Otherwise stop. Each step requires at most one scan of the pairs and there are at most $k$ enlargements. Upon stopping with $m\le k$,
+\begin{equation}\label{agree}
+ L_{ij}=G_{ij}\quad(i,j\in O,\ i\ne j).
+\end{equation}
+Global maximality of the rank is unnecessary. The equality holds for both orders of each pair, so $L$ is symmetric.
+
+\begin{lemma}\label{span}
+Under \eqref{agree}, the $g_i$ for $i\in O$ span a space of dimension at most $m$.
+\end{lemma}
+\begin{proof}
+The alternating form on $\R^{2m}$ given by
+\[
+ ((a,b),(a',b'))\longmapsto a^\top H^{-1}b'-(a')^\top H^{-1}b
+\]
+is nondegenerate and vanishes on pairs of $g_i$ by symmetry. Their span is contained in its orthogonal complement for this form, whose dimension is $2m$ minus the dimension of the span.
+\end{proof}
+
+\begin{lemma}[Exceptional diagonal entries]\label{exception}
+Under \eqref{agree}, in every realization containing $A\cup B$, at most $r=k-m$ realized indices in $O$ have $\|v_i\|^2\ne L_{ii}$.
+\end{lemma}
+\begin{proof}
+Let $X,Y$ have as columns the vectors on $A,B$, respectively, and let $V$ collect the realized vectors from $O$. We have $Y^\top X=H$. Thus
+\begin{equation}\label{proj}
+ P=XH^{-1}Y^\top,\qquad P^2=P,\qquad \rk P=m.
+\end{equation}
+Indeed $P$ and $X$ have the same image since $PX=X$. The entries of $V^\top P V$ are $L_{ij}$. By \eqref{agree},
+\[
+ V^\top(\Id-P)V=\diag\big(\|v_i\|^2-L_{ii}\big).
+\]
+The rank on the left is at most $r$. The projection need not be orthogonal and the discrepancies may have either sign.
+\end{proof}
+\begin{proof}[Proof of the upper bound in Theorem~\ref{extension}]
+Assume $1\le m\le k$ and \eqref{agree}. The indices
+\[
+ D=\{i\in O:L_{ii}\notin S_i\}
+\]
+must be exceptional whenever realized with $A\cup B$. If $|D|\ge r+1$, keep both blocks and $r+1$ indices from $D$, certifying infeasibility by Lemma~\ref{exception}. The size is $2m+r+1\le2k+2$.
+
+Otherwise write $d=|D|\le r$. In $O\setminus D$, choose a basis from the available $g_i$ and remove its indices. Repeat until $r-d+1$ bases in all have been chosen, each for the span of the then available columns. Some may be empty. Let $W$ be the union of their index sets with $A\cup B\cup D$. By Lemma~\ref{span},
+\begin{equation}\label{count}
+ |W|\le 2m+d+(r-d+1)m
+       =m(k-m+3)-(m-1)d\le\left\lfloor\frac{(k+3)^2}{4}\right\rfloor .
+\end{equation}
+These selections use elimination in dimension at most $2k$ and at most $k+1$ scans of the list. Together with the construction of $H$, this gives the stated operation count.
+
+Fix any realization of $W$. Since $D$ already uses up $d$ exceptions, at least one of the disjoint bases, indexed by $C$, has no exceptions. Every omitted index was available when this basis was chosen. Thus set
+\begin{equation}\label{extend}
+ g_i=\sum_{j\in C}c_{ij}g_j,\qquad v_i=\sum_{j\in C}c_{ij}v_j\qquad (i\notin W).
+\end{equation}
+For $C=\varnothing$, both sums vanish. Products with $A\cup B$ are correct by the first identity. For $j\in C$ and $\ell\in W\cap O$, the product $v_j^\top v_\ell$ equals $L_{j\ell}$ even when $\ell=j$. Bilinearity in \eqref{coords} now gives $v_i^\top v_\ell=L_{i\ell}$ whenever $i\notin W$ and $\ell\in O$, expanding both vectors if necessary. For $\ell=i$, this number belongs to $S_i$ since $i\notin D$. This proves extension.
+\end{proof}
+
+\section{Positive definite minimal obstructions}\label{sharp}
+In every example the input matrix has unit diagonal. We prove global infeasibility even without norm bounds and, after any deletion, feasibility with all norms strictly below one.
+
+\pa{Independent pairs}
+Example~1 in the published version of Drton and Xiao \cite{DX}, after normalization, consists of $k+1$ pairs with correlation $1/2$ within pairs and zero elsewhere off the diagonal. Each block has eigenvalues $1/2$ and $3/2$. Each pair needs a nonzero subspace orthogonal to the others. A deletion leaves $k$ pairs, each realizable on its own axis by two identical vectors of norm $1/\sqrt2$, and a singleton realized by zero. This forces $2k+2$ indices, including for $k=0$.
+
+\begin{proposition}[Repeated classes]\label{classes}
+For $2\le m\le k$, there is a minimal obstruction on $m(k-m+3)$ indices with both properties above.
+\end{proposition}
+\begin{proof}
+Set $r=k-m$, $s=r+3$. Form $m$ classes of $s$ indices. For distinct indices in classes $a,b$, including when $a=b$, prescribe the product $Q_{ab}$ where
+\begin{equation}\label{Q}
+ Q=c(I_m-q\one\one^\top),\qquad \frac1m<q<\frac1{m-1},\qquad c>0 .
+\end{equation}
+Here $\one$ denotes the all-ones vector of the required size. The absolute off-diagonal row sum of the input matrix is
+\begin{equation}\label{rows}
+ c\big((s-1)(1-q)+s(m-1)q\big).
+\end{equation}
+Choose $c$ small enough that \eqref{rows} is strictly below one, giving positive definiteness by diagonal dominance. In contrast, $Q$ is invertible with negative eigenvalue $c(1-mq)$.
+
+Let $A$ consist of the first index in each class and $B$ of the second. Then $H=Q$. For an outside copy in class $a$ we have $a_i=b_i=Qe_a$ in the standard basis. Hence $L_{ij}=Q_{ab}$ for all outside copies, including the diagonal. Lemma~\ref{exception} applies directly. Each class has $r+1$ outside copies, with at most $r$ exceptions in total. Choosing one nonexceptional copy per class would give a Gram matrix equal to $Q$, which is impossible.
+
+Delete one index of class $a$. Represent each of the other classes by one repeated vector, the $m-1$ representatives having Gram matrix obtained from $Q$ by removing class $a$. It is positive definite with eigenvalue $c(1-(m-1)q)$ along $\one$ and $c$ on its orthogonal complement. There is a unique vector $p$ in their span with prescribed products $-cq$. Applying the inverse Gram matrix to $-cq\one$ gives
+\begin{equation}\label{delta}
+ \|p\|^2=\frac{cq^2(m-1)}{1-(m-1)q},\qquad
+ \Delta=\|p\|^2-c(1-q)=\frac{c(mq-1)}{1-(m-1)q}>0 .
+\end{equation}
+The orthogonal complement of this span has dimension $r+1$. Choose in it $r+2$ vectors $w_j$ with Gram matrix $\Delta((r+2)I_{r+2}-\one\one^\top)$, which is positive semidefinite of rank $r+1$. The vectors $p+w_j$ realize the shortened class since their pairwise products equal $\|p\|^2-\Delta=c(1-q)$. Their squared norms are
+\begin{equation}\label{norms}
+ \|p\|^2+(r+1)\Delta=c(1-q)+(r+2)\Delta .
+\end{equation}
+Both \eqref{rows} and \eqref{norms} are proportional to $c$. Thus both can be made strictly smaller than one, which also takes care of the other class representatives.
+\end{proof}
+
+For $k\ge2$, the choice $m=\lfloor(k+3)/2\rfloor$ lies in $[2,k]$ and yields $m(k-m+3)=\lfloor(k+3)^2/4\rfloor$. For $k=0,1$ the pairs suffice. Every proper restriction is contained in a single deletion. This completes the proofs of Theorems~\ref{extension} and~\ref{main}.
+
+\pa{The first two discrepancies}
+Here are two rational examples with $k=m$, $s=3$, $c=1/10$. The columns give within- and between-class products, the row sum \eqref{rows}, and the quantities after deletion.
+\[
+\begin{array}{c|c|c|cc|c|ccc}
+ k&N_k&q&Q_{aa}&Q_{ab}\ (a\ne b)&\eqref{rows}&\|p\|^2&\Delta&\eqref{norms}\\ \hline
+ 3&9 &2/5 &3/50 &-1/25 &9/25   &4/25   &1/10&13/50\\
+ 4&12&3/10&7/100&-3/100&41/100 &27/100 &1/5 &47/100
+\end{array}
+\]
+In both cases the negative eigenvalue is $-1/50$. The first matrix thus passes every eight-variable test with strictly positive specific variances, yet its nine variables admit no realization even with unrestricted norms.
+
+\section{Uniform stability at the same test size}\label{stability}
+In this section $|G_{ij}|\le1$ for $i\ne j$. We work in the closed unit ball of $\R^k$. Set
+\begin{equation}\label{error}
+ e_k(J)=\min_{\|v_i\|\le1,\ i\in J}
+ \max_{\substack{i,j\in J\\i\ne j}}|G_{ij}-v_i^\top v_j|,
+ \qquad
+ \delta=\max_{\substack{J\subseteq I\\ |J|\le N_k}}e_k(J).
+\end{equation}
+The empty maximum is zero. Compactness gives a minimum and the all-zero choice gives $0\le\delta\le1$.
+
+\begin{theorem}\label{stable}
+For each $k$ there exists $C_k<\infty$ such that for all the data above,
+\begin{equation}\label{root}
+ \delta\le e_k(I)\le C_k\sqrt\delta .
+\end{equation}
+The constant is independent of $|I|$. No positivity or conditioning assumption is required.
+\end{theorem}
+
+The first inequality follows by restriction. Theorem~\ref{extension} covers $\delta=0$. Henceforth $\delta>0$ and $O_k(t)$ denotes a scalar or vector of norm at most $C(k)t$, with a possibly varying constant. Unsubscripted matrix norms are Euclidean operator norms.
+
+\subsection{Choosing the block and controlling its inverse}
+Let $D_j$ be the maximum absolute determinant of order $j$ on disjoint row and column sets, with $D_0=1$ and $D_j=0$ if there are too few indices. Take
+\begin{equation}\label{stop}
+ T=4(k+1)^2,\qquad m=\min\{j\ge0:D_{j+1}\le T\delta D_j\}.
+\end{equation}
+We have $m\le k$. Otherwise a block $H$ of absolute determinant $D_{k+1}>T\delta D_k$ satisfies $\|H^{-1}\|\le(k+1)D_k/D_{k+1}$ by cofactors. Any change $E$ of at most $\delta$ per entry has $\|H^{-1}E\|<1/4$, so $H+E$ remains invertible. Yet the $2k+2$ indices admit a realization of error at most $\delta$ giving a block of rank at most $k$. If $m=0$, then $\max|G_{ij}|\le T\delta$ and zero vectors suffice.
+
+For $1\le m\le k$, use notation \eqref{coords} with $|\det H|=D_m>0$. Cofactors, Cramer's rule and the bordered determinant give
+\begin{align}
+ \|H^{-1}\|&\le m/(T\delta),&
+ \|H^{-1}b_i\|_\infty,\ \|H^{-\top}a_i\|_\infty&\le1,\label{cramer}\\
+ |G_{ij}-L_{ij}|&\le T\delta &&(i,j\in O,\ i\ne j).\label{border}
+\end{align}
+Indeed $D_m>T\delta D_{m-1}$ and replacing a column or row by the data from an outside index preserves disjointness. Thus the two vectors in \eqref{cramer} are bounded without any loss in $1/\delta$.
+
+\subsection{Approximation by at most \texorpdfstring{$m$}{m} columns}
+Take a singular value decomposition $H=U\Sigma V^\top$ and set
+\begin{equation}\label{svd}
+ \alpha_i=\Sigma^{-1/2}V^\top a_i,\qquad
+ \beta_i=\Sigma^{-1/2}U^\top b_i,\qquad z_i=(\alpha_i,\beta_i).
+\end{equation}
+These vectors have norms bounded in terms of $k$. Indeed $\alpha_i=\Sigma^{1/2}U^\top H^{-\top}a_i$, and similarly for $\beta_i$ with $V^\top H^{-1}b_i$, while $\|\Sigma\|\le m$. Moreover, with $J(\alpha,\beta)=(\beta,-\alpha)$,
+\begin{equation}\label{alt}
+ L_{ij}=\alpha_i^\top\beta_j,\qquad
+ |z_i^\top Jz_j|=|L_{ij}-L_{ji}|\le 2T\delta .
+\end{equation}
+
+\begin{lemma}\label{approx}
+For any $F\subseteq O$ there is $C\subseteq F$, $|C|\le m$, such that for each $i\in F$,
+\begin{equation}\label{vol}
+ z_i=\sum_{j\in C}c_{ij}z_j+w_i,\qquad
+ |c_{ij}|\le1,\qquad \|w_i\|\le(m+1)\sqrt{2T\delta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $Z$ consist of $m+1$ columns $z_i$. We claim that its smallest singular value $\sigma$ satisfies $\sigma^2\le2(m+1)T\delta$. If $\sigma>0$, the image $E$ of $Z$ has dimension $m+1$ in $\R^{2m}$. It intersects $J^{-1}E$ nontrivially. Thus there is a unit vector $y\in E$ with $x=Jy\in E$, also of norm one. Both vectors have preimages under $Z$ of norm at most $1/\sigma$. Hence
+\[
+ 1=x^\top Jy\le\|Z^\top JZ\|/\sigma^2\le2(m+1)T\delta/\sigma^2 .
+\]
+
+Let $h$ be the smaller of $m$ and the rank of the family on $F$. If $h=0$, take $C$ empty. Otherwise select $h$ columns of maximum Euclidean volume $V_C>0$, the square root of their Gram determinant. Project $z_i$ orthogonally onto their span and write the projection with coefficients $c_{ij}$. Replacing column $j$ by this projection gives volume $|c_{ij}|V_C$. Projection cannot increase the volume of the family with $j$ replaced by $z_i$, itself at most $V_C$. Thus $|c_{ij}|\le1$.
+
+If the residual $w_i$ is nonzero, then $h=m$. The matrix $Z$ obtained by adjoining $z_i$ has volume $\|w_i\|V_C$. The product of its $m$ largest singular values is at most $\sqrt{m+1}\,V_C$. Indeed its square is bounded by the sum of all products of $m$ eigenvalues of $Z^\top Z$, equal to the sum of its $m+1$ principal minors of order $m$, each at most $V_C^2$. Multiplying by the bound on $\sigma$ gives \eqref{vol}.
+\end{proof}
+\subsection{Approximate exceptions and extension}
+\begin{lemma}\label{tol}
+There exists $K_k<\infty$ such that in every unit-ball realization of error at most $\delta$ containing $A\cup B$, at most $r=k-m$ realized outside indices satisfy
+\begin{equation}\label{exceptiontest}
+ \big|\|v_i\|^2-L_{ii}\big|>\tau,\qquad \tau=K_k\delta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $H',a'_i,b'_i$ for the realized data. Each entry differs from its original value by at most $\delta$. We have $\|H^{-1}(H'-H)\|\le m^2/T\le1/4$. By \eqref{cramer},
+\[
+ (H')^{-1}b'_j=(\Id+H^{-1}(H'-H))^{-1}
+                  (H^{-1}b_j+H^{-1}(b'_j-b_j))=O_k(1).
+\]
+Indeed the last term in parentheses has norm at most $m\sqrt m/T$. Consequently, even for $i=j$,
+\begin{align*}
+ (a'_i)^\top(H')^{-1}b'_j-L_{ij}
+ &= (a'_i-a_i)^\top(H')^{-1}b'_j+a_i^\top H^{-1}(b'_j-b_j)\\
+ &\quad +a_i^\top H^{-1}(H-H')(H')^{-1}b'_j=O_k(\delta).
+\end{align*}
+This uses both Cramer bounds. Apply \eqref{proj} to the realized block $H'$. By \eqref{border}, the matrix $V^\top(\Id-P')V$, of rank at most $r$, differs from $\diag(\|v_i\|^2-L_{ii})$ by at most $B_k\delta$ per entry, for a uniform $B_k$. If $r+1$ indices satisfied \eqref{exceptiontest} with $K_k=(k+2)B_k$, the corresponding principal block of the low-rank matrix would be strictly row diagonally dominant, hence invertible. This is impossible.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{stable}]
+Set $D=\{i\in O:\dist(L_{ii},[0,1])>\tau\}$. If $|D|\ge r+1$, one could realize both blocks and $r+1$ indices of $D$ with error at most $\delta$, contradicting Lemma~\ref{tol}. Set $d=|D|\le r$. In $O\setminus D$, successively choose $r-d+1$ families by Lemma~\ref{approx}, removing each before making the next choice. Keep their union with $A\cup B\cup D$. By \eqref{count}, the resulting set $W$ has at most $N_k$ indices and thus admits a realization of error at most $\delta$. One of the selected families, indexed by $C$, contains no exception in \eqref{exceptiontest}.
+
+For $i\notin W$, take $v_i=\sum_{j\in C}c_{ij}v_j$ with the coefficients from \eqref{vol}. The maps back from \eqref{svd} to $a_i,b_i$ have norms at most $\sqrt m$. Thus errors in products with $A\cup B$ are $O_k(\sqrt\delta)$, adding at most $m\delta$ per entry to the effect of the residual in \eqref{vol}. For $j\in C$ and $\ell\in W\cap O$,
+\[
+ v_j^\top v_\ell=L_{j\ell}+O_k(\delta),
+\]
+including when $j=\ell$. Expanding one or two new vectors therefore replaces their products by the same combinations of $L_{j\ell}$ with error $O_k(\delta)$, since the absolute coefficient sum for each vector is at most $m$. Now $L_{j\ell}=\alpha_j^\top\beta_\ell$ in bounded coordinates. Replacing combinations of these coordinates by the target coordinates costs $O_k(\sqrt\delta)$ by \eqref{vol}. Thus
+\[
+ v_i^\top v_\ell=L_{i\ell}+O_k(\sqrt\delta)
+                  \qquad(i\notin W,\ \ell\in O).
+\]
+By \eqref{border}, the off-diagonal error is $O_k(\sqrt\delta)$. Since $i\notin D$, the new squared norms are at most $1+C(k)\sqrt\delta$. Common rescaling by $(1+C(k)\sqrt\delta)^{-1/2}$ puts all vectors in the ball and changes products by at most $C(k)\sqrt\delta$ by Cauchy--Schwarz. This proves \eqref{root}.
+\end{proof}
+
+\begin{remark}
+By density, the infima of the errors over the open ball are the same. For radii $R_i>0$, normalization also yields \eqref{root} with each pairwise error divided by $R_iR_j$, assuming $|G_{ij}|\le R_iR_j$. The proof establishes neither optimality of the exponent $1/2$ nor stability without norm bounds. Without bounds, for $k=1$, the data $(G_{12},G_{13},G_{23})=(1,1,0)$ can be approached by the scalar vectors $(t,1/t,1/t)$ as $t\to\infty$ but cannot be realized exactly.
+\end{remark}
+\section{Frequency of obstructions under sampling}\label{sample}
+Now suppose $G$ is a correlation matrix, possibly singular. Write $G_{ij}=u_i^\top u_j$ with $\|u_i\|=1$. For a probability distribution $p$ on $I$, define a cost on ordered pairs of distinct labels,
+\begin{equation}\label{cost}
+ D_k(p)=\min_{\|v_i\|\le1,\ v_i\in\R^k}
+        \sum_{i\ne j}p_ip_j(G_{ij}-v_i^\top v_j)^2 .
+\end{equation}
+Samples are independent, with replacement. Two occurrences of the same label share one vector and their pair is excluded from the cost.
+
+\begin{theorem}\label{frequency}
+Let $J$ be the set of indices obtained in $N_k$ draws from $p$. There are $a_k,b_k>0$ depending only on $k$ such that
+\begin{equation}\label{freq}
+ \PP\{e_k(J)\ge a_kD_k(p)\}\ \ge\ b_kD_k(p)^{2N_k}.
+\end{equation}
+\end{theorem}
+
+\begin{lemma}\label{empirical}
+For the empirical distribution $\widehat p$ of $\ell\ge1$ draws,
+\begin{equation}\label{rate}
+ \E|D_k(\widehat p)-D_k(p)|\le
+ \min\left\{\frac1{k+1},\frac{70(k+1)}{\sqrt\ell}\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textbf{Spectral bound.}
+For any probability distribution, project the $u_i$ onto the leading $k$ eigendirections of $\sum_i p_i u_i u_i^\top$, padding with zero dimensions if needed. Including the diagonal in the cost of this approximation gives the sum of squares of the remaining eigenvalues because the errors are inner products of the residuals. The trace is one, so each remaining eigenvalue is at most $1/(k+1)$. Both optimal costs thus belong to $[0,1/(k+1)]$.
+
+\textbf{Reduction to convex sets.}
+Allow for each $i$ a random vector in the ball, independent of the others, with mean $m_i$ and second moment $B_i=\E vv^\top$. The optimal expected cost is unchanged since every outcome costs at least the deterministic minimum and point masses are allowed. With $e_i$ the standard orthonormal basis of the label space, set
+\[
+ M=\sum_i p_iB_i,\quad T=\sum_i p_i u_i\otimes m_i,\quad
+ R=\sum_i p_i e_i\otimes B_i,\quad Z=\sum_i p_i e_i\otimes m_i .
+\]
+All norms in this section are Euclidean over all entries. The expected cost is
+\begin{align}
+ A(p)+Q(M,T,R,Z),\qquad
+ A(p)&=\Big\|\sum_i p_i u_i\otimes u_i\Big\|^2-\Big\|\sum_i p_i e_i\Big\|^2,\notag\\
+ Q(M,T,R,Z)&=\|M\|^2-2\|T\|^2-\|R\|^2+2\|Z\|^2.\label{quad}
+\end{align}
+For $i\ne j$, the random squared inner product has expectation $\langle B_i,B_j\rangle$ and the cross term uses $m_i^\top m_j$. The terms in $R,Z$ remove precisely the diagonal terms of the resulting expansions. The empirical averages in $A$ each have mean norm deviation at most $1/\sqrt\ell$ by a variance calculation. Thus $\E|A(\widehat p)-A(p)|\le4/\sqrt\ell$.
+
+The set $\cK_p$ of quadruples is the Minkowski sum, weighted by $p_i$, of the compact convex hulls of the families
+\[
+ (vv^\top,\ u_i\otimes v,\ e_i\otimes vv^\top,\ e_i\otimes v)
+                 \qquad(\|v\|\le1).
+\]
+Each of the four blocks has norm at most one. On this domain $Q$ is $2\sqrt{10}$-Lipschitz by Cauchy--Schwarz, so the change in its minimum is at most $2\sqrt{10}$ times the Hausdorff distance between the two sets of quadruples.
+
+\textbf{Support functions.}
+For $\theta=(\theta_1,\ldots,\theta_4)$ in the unit ball of the product space, put
+\[
+ L_i\theta=(\theta_1+\theta_3[e_i],\ \theta_2[u_i]+\theta_4[e_i]),
+ \qquad
+ f_i(\theta)=\sup_{\|v\|\le1}\langle L_i\theta,(vv^\top,v)\rangle ,
+\]
+where brackets contract the first tensor index. The four contributions to the squared Hilbert--Schmidt norm of $L_i$ are $k^2,k,k^2,k$, since the contracting vectors are unit vectors and we use all matrix entries. By convex separation after adding a ball, the Hausdorff distance is
+\[
+ d_H(\cK_{\widehat p},\cK_p)=\sup_\theta\left|\sum_i(\widehat p_i-p_i)f_i(\theta)\right|.
+\]
+For the draws $i_1,\ldots,i_\ell$ and independent symmetric signs $\varepsilon_j$,
+\begin{equation}\label{symm}
+ \E d_H(\cK_{\widehat p},\cK_p)
+ \le\frac2\ell\,\E\sup_\theta\left|\sum_j\varepsilon_jf_{i_j}(\theta)\right|.
+\end{equation}
+Indeed, use Jensen's inequality to replace $p$ by an independent empirical distribution, randomly exchange the two indices at each position, then apply the triangle inequality.
+
+\textbf{Gaussian comparison.}
+Conditional on the draws, replace the signs in \eqref{symm} by independent standard Gaussians $g_j$ at a cost of $\sqrt{\pi/2}$. This follows from Jensen's inequality over the absolute values, of mean $\sqrt{2/\pi}$, given the signs. Removing the absolute value then costs a factor of two by symmetry and $f_i(0)=0$. Compare the independent centered Gaussian processes
+\[
+ X_\theta=\sum_j g_j f_{i_j}(\theta),\qquad
+ Y_\theta=\sqrt2\sum_j\langle g'_j,L_{i_j}\theta\rangle ,
+\]
+where the $g'_j$ are independent standard Gaussian vectors. Increment variances of $X$ are bounded by those of $Y$ because $\|(vv^\top,v)\|\le\sqrt2$.
+
+For completeness, on a finite parameter set replace the maximum by $F_\beta(x)=\beta^{-1}\log\sum_a e^{\beta x_a}$ for $\beta>0$. Its Hessian is $\beta(\diag(w)-ww^\top)$ for the normalized exponential weights $w$. Differentiating along $Z_s=\sqrt{1-s}X+\sqrt sY$ and integrating by parts in the Gaussian variables gives, for $0<s<1$,
+\[
+ \frac{d}{ds}\E F_\beta(Z_s)=
+ \frac\beta4\sum_{a,b}\E[w_a(Z_s)w_b(Z_s)]
+ \left(\E(Y_a-Y_b)^2-\E(X_a-X_b)^2\right)\ge0 .
+\]
+Let $\beta$ tend to infinity and then take increasing finite sets containing zero with dense union. By continuity and monotone convergence of the maxima,
+\[
+ \E\sup_\theta X_\theta\le \E\sup_\theta Y_\theta
+ =\sqrt2\,\E\Big\|\sum_j L_{i_j}^\top g'_j\Big\|
+ \le\Big(2\sum_j\|L_{i_j}\|_{\rm HS}^2\Big)^{1/2}
+ =2\sqrt{k(k+1)\ell}.
+\]
+Substitution into \eqref{symm} yields $\E d_H\le8\sqrt{\pi/2}\sqrt{k(k+1)/\ell}$. Together with \eqref{quad} and $4+16\sqrt{5\pi}<70$, this gives \eqref{rate}.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{frequency}]
+Write $D=D_k(p)$. If $D=0$ the inequality is immediate. Otherwise set
+\[
+ B=\max\{N_k,(280(k+1))^2\},\qquad \ell=\lceil B/D^2\rceil .
+\]
+We have $0<D\le1$, so $\ell\ge N_k$. Lemma~\ref{empirical} gives mean error at most $D/4$. By Markov's inequality, with probability at least $1/2$, the set $I'$ of sampled labels satisfies
+\[
+ e_k(I')^2\ \ge\ D_k(\widehat p)\ \ge\ D/2 .
+\]
+The first inequality follows by using a uniform fit in the weighted cost. Theorem~\ref{stable}, with $C_k\ge1$, now gives a restriction to at most $N_k$ labels of error at least $D/(2C_k^2)$. Choose one position per label and enlarge to $N_k$ distinct positions among the $\ell$ draws. Adding labels cannot decrease the optimal uniform error. Each fixed choice of positions has the law required in \eqref{freq}. By the union bound,
+\[
+ \PP\{e_k(J)\ge D/(2C_k^2)\}\ge \frac1{2\binom{\ell}{N_k}}
+ \ge \frac{D^{2N_k}}{2(B+1)^{N_k}},
+\]
+since $\ell\le(B+1)/D^2$.
+\end{proof}
+
+\newpage
+\section{Scope and further questions}
+\pa{Why repeated classes escape the generic criterion}
+In Proposition~\ref{classes} the number $n=m(k-m+3)$ of indices satisfies $n-2k-2=(m-2)(k-m+1)\ge0$. Choose $k$ rows including two from the same class and $k$ columns disjoint from the rows. The two rows agree on those columns. The minor vanishes, so the hypothesis of \cite[Proposition~30 of the preprint]{DSS} fails even though the input matrix is positive definite.
+
+\pa{What polynomial equations miss}
+Fix $0<c<1$ sufficiently small as in Proposition~\ref{classes}. The unit-diagonal matrix $\Gamma(q)$ in that construction depends affinely on $q$. For $0<q<1/m$, the block $Q$ is positive definite. Repeating its representatives within each class gives a realization in dimension $m\le k$ with squared norms $c(1-q)<1$. Thus every polynomial $f$ vanishing on $\cF^{>}_{n,k}$ satisfies $f(\Gamma(q))=0$ throughout that interval. As a polynomial in one variable it also vanishes for $1/m<q<1/(m-1)$. These obstructions therefore satisfy all polynomial identities of the model even when outside its Euclidean closure. They do not disprove any proposed threshold for the Zariski closure.
+
+\pa{Quantitative limitations}
+The size $N_k$ is optimal for exact decision. Nor can it be reduced in any uniform estimate whose right-hand side vanishes at zero local error, by the obstructions in Section~\ref{sharp} and compactness of the closed ball. The power of the error in \eqref{root}, the growth of the constants with $k$ and the probability exponent in \eqref{freq} call for more precise estimates. Only Section~\ref{sample} requires a correlation matrix for the quantitative result. The exact test applies to complete symmetric off-diagonal data. Additional missing entries would affect the availability of the blocks in \eqref{coords}.
+
+\pa{Checking the examples}
+The proofs are analytic. To reproduce the table, substitute the indicated parameters in \eqref{Q}, \eqref{rows}, \eqref{delta} and \eqref{norms}. Alternatively, run \texttt{python -B check.py} from the root of the accompanying repository with assertions enabled. This rational arithmetic check is optional.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{DSS} M. Drton, B. Sturmfels, S. Sullivant, \emph{Algebraic factor analysis: tetrads, pentads and beyond}, Probab. Theory Related Fields \textbf{138} (2007), 463--493. \href{https://arxiv.org/abs/math/0509390}{arXiv:math/0509390}.
+
+\bibitem{DX} M. Drton, H. Xiao, \emph{Finiteness of small factor analysis models}, Ann. Inst. Statist. Math. \textbf{62} (2010), 775--783. \href{https://doi.org/10.1007/s10463-010-0293-6}{doi:10.1007/s10463-010-0293-6}. \href{https://arxiv.org/abs/0908.1736}{arXiv:0908.1736}.
+
+\bibitem{Dra} J. Draisma, \emph{Finiteness for the $k$-factor model and chirality varieties}, Adv. Math. \textbf{223} (2010), 243--256. \href{https://arxiv.org/abs/0811.3503}{arXiv:0811.3503}.
+
+\bibitem{DEFM} J. Draisma, R.~H. Eggermont, A. Farooq, L. Meier, \emph{Image closures of symmetric wide-matrix varieties}, J. Algebra \textbf{668} (2025), 190--207. \href{https://arxiv.org/abs/2212.12458}{arXiv:2212.12458}.
+
+\bibitem{BD} A.~E. Brouwer, J. Draisma, \emph{Equivariant Gröbner bases and the Gaussian two-factor model}, Math. Comp. \textbf{80} (2011), 1123--1133. \href{https://arxiv.org/abs/0908.1530}{arXiv:0908.1530}.
+
+\bibitem{TVX} L. Tunçel, S.~A. Vavasis, J. Xu, \emph{Computational complexity of decomposing a symmetric matrix as a sum of positive semidefinite and diagonal matrices}, Found. Comput. Math. \textbf{25} (2025), 223--269. \href{https://arxiv.org/abs/2209.05678}{arXiv:2209.05678}.
+\end{thebibliography}
+\end{document}
