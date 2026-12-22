@@ -4,9 +4,9 @@
 
 ## Human contribution
 
-The project coordinator uses the pseudonym **enpchad**. The coordinator initiated a broader investigation of Gaussian minima, directed the work through prompts, allocated computational resources and requested checks and consolidation of the results. The question about local tests for factor models arose during that investigation.
+I initiated a broader investigation of Gaussian minima, directed the work through prompts, allocated computational resources and requested checks and consolidation of the results. The question about local tests for factor models arose during that investigation.
 
-The pseudonym identifies the coordinator. The manuscript carries no personal author byline. The coordinator makes no claim to have personally derived or verified every argument.
+I make no claim to have personally derived or verified every argument.
 
 ## AI contribution
 
