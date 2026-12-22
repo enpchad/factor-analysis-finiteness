@@ -53,7 +53,7 @@ These results concern given matrix entries. A statistical test based on finitely
 
 ## Attribution and citation
 
-**enpchad** initiated and coordinated the research project. OpenAI Codex generated the mathematical arguments, manuscript and verification code. The manuscript is unsigned. See the [disclosure](AI_DISCLOSURE.md) for details.
+I initiated and coordinated the research project. OpenAI Codex generated the mathematical arguments, manuscript and verification code. The manuscript is unsigned. See the [disclosure](AI_DISCLOSURE.md) for details.
 
 Please cite the unsigned manuscript by title.
 
