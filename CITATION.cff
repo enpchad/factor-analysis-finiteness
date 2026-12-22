@@ -9,7 +9,7 @@ authors:
   - name: "enpchad/factor-analysis-finiteness"
 contact:
   - alias: "enpchad"
-repository-code: "https://github.com/enpchad/factor-analysis-local-tests"
+repository-code: "https://github.com/enpchad/factor-analysis-finiteness"
 abstract: >-
   Python code for checking four rational examples in real factor analysis.
   The script verifies positive definiteness of the input matrices and
