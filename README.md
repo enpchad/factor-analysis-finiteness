@@ -58,7 +58,7 @@ I initiated and coordinated the research project. OpenAI Codex generated the mat
 
 Please cite the unsigned manuscript by title.
 
-> *Sharp local tests for real factor analysis and off-diagonal Gram representations.* AI-generated mathematical preprint, version 0.1. Project coordinated by enpchad. [Repository](https://github.com/enpchad/factor-analysis-local-tests).
+> *Sharp local tests for real factor analysis and off-diagonal Gram representations.* AI-generated mathematical preprint, version 0.1. Project coordinated by enpchad. [Repository](https://github.com/enpchad/factor-analysis-finiteness).
 
 The [citation metadata](CITATION.cff) cover the verification software. Include the commit identifier when citing a specific revision.
 
