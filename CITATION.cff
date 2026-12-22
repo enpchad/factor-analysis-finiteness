@@ -6,7 +6,7 @@ message: >-
   Cite this record for the verification software. For the unsigned
   mathematical preprint, use the title and version in README.md.
 authors:
-  - name: "enpchad/factor-analysis-local-tests"
+  - name: "enpchad/factor-analysis-finiteness"
 contact:
   - alias: "enpchad"
 repository-code: "https://github.com/enpchad/factor-analysis-local-tests"
