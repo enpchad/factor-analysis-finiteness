@@ -1,4 +1,5 @@
-# Sharp local tests for real factor analysis and off-diagonal Gram representations
+# The Exact Finiteness Threshold for Real Factor Analysis
+## Sharp local tests and off-diagonal Gram representations
 
 **AI-generated mathematical preprint · Version 0.1 · Awaiting independent review**
 
