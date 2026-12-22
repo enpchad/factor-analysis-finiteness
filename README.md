@@ -11,7 +11,7 @@ Can three factors explain all nine variables if they can explain every group of 
 A real factor model with at most $k$ common factors represents a population covariance matrix as
 
 $$
-\Sigma=\Lambda\Lambda^\top+\operatorname{diag}(d), \qquad
+\Sigma=\Lambda\Lambda^\top+\mathrm{diag}(d), \qquad
 \Lambda\in\mathbb R^{n\times k}.
 $$
 
@@ -20,7 +20,7 @@ Choose either strictly positive specific variances ($d_i>0$) or nonnegative ones
 **Theorem 1** proposes the following smallest universal test size for each integer $k\ge 0$.
 
 $$
-N_k=\max\left\{2k+2,\left\lfloor\frac{(k+3)^2}{4}\right\rfloor\right\}.
+N_k=\max\left(2k+2,\left\lfloor\frac{(k+3)^2}{4}\right\rfloor\right).
 $$
 
 For $n\ge N_k$, the full matrix admits the decomposition if and only if every principal submatrix of order $N_k$ admits one. The local decompositions may differ on the variables they share.
