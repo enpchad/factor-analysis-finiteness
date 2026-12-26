@@ -3,7 +3,7 @@
 
 **AI-generated mathematical preprint · Version 0.1 · Awaiting independent review**
 
-[Read the paper (PDF)](Paper.pdf) · [LaTeX source](Paper.tex) · [Verify the examples](VERIFICATION.md) · [Research process](AI_DISCLOSURE.md)
+[Article page](https://enpchad.github.io/papers/factor-analysis/) · [Read the paper (PDF)](Paper.pdf) · [LaTeX source](Paper.tex) · [Verify the examples](VERIFICATION.md) · [Research process](AI_DISCLOSURE.md) · [Research index](https://enpchad.github.io/)
 
 Can three factors explain all nine variables if they can explain every group of eight? **No, according to the construction in Section 3.** The paper gives a positive definite correlation matrix for which each of the nine smaller models has strictly positive specific variances. The proposed proof rules out a joint three-factor representation even when zero specific variances are allowed.
 
